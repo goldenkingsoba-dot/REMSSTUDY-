@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RemsStudy - Teacher Dashboard</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body class="bg-gray-100 font-roboto min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-blue-600">RemsStudy</a>
+      <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-md">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="flex-grow container mx-auto px-6 py-8 max-w-7xl">
+    <h1 class="text-4xl font-bold text-green-700 mb-8">Welcome, <span id="teacherName">Teacher</span> 👩‍🏫</h1>
+
+    <!-- Profile -->
+    <section class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-2xl font-semibold mb-4 text-green-700">📄 Profile</h2>
+      <p><strong>Email:</strong> <span id="teacherEmail" class="text-gray-700"></span></p>
+      <p><strong>Role:</strong> Teacher</p>
+      <p><strong>Subjects:</strong> <span id="teacherSubjects" class="text-gray-700">Loading...</span></p>
+    </section>
+
+    <!-- Classes and Student Progress -->
+    <section class="grid md:grid-cols-2 gap-8 mb-8">
+      <!-- Classes List -->
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-green-700">📚 My Classes</h2>
+        <ul id="classesList" class="list-disc pl-5 text-gray-700">
+          <!-- Classes will be loaded here -->
+          <li>Loading classes...</li>
+        </ul>
+      </div>
+
+      <!-- Student Progress Overview -->
+      <div class="bg-white rounded-lg shadow p-6 overflow-auto max-h-96">
+        <h2 class="text-2xl font-semibold mb-4 text-green-700">📊 Student Progress Overview</h2>
+        <table class="min-w-full border border-gray-300 rounded-md">
+          <thead class="bg-green-100">
+            <tr>
+              <th class="border border-gray-300 px-4 py-2 text-left">Student</th>
+              <th class="border border-gray-300 px-4 py-2 text-left">Class</th>
+              <th class="border border-gray-300 px-4 py-2 text-left">Progress</th>
+            </tr>
+          </thead>
+          <tbody id="studentProgressTableBody">
+            <tr><td colspan="3" class="text-center p-4 text-gray-500">Loading data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Announcements & Notifications -->
+    <section class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-2xl font-semibold mb-4 text-green-700">🔔 Announcements & Notifications</h2>
+      <ul id="announcementsList" class="list-disc pl-5 text-gray-700 space-y-2">
+        <li>Loading announcements...</li>
+      </ul>
+    </section>
+
+    <!-- Calendar -->
+    <section class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-2xl font-semibold mb-4 text-green-700">📅 Calendar</h2>
+      <div id="calendar" class="text-gray-700">
+        <!-- Simple calendar placeholder -->
+        <p>Interactive calendar coming soon...</p>
+      </div>
+    </section>
+
+    <!-- Resource Upload (Optional) -->
+    <section class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-2xl font-semibold mb-4 text-green-700">📁 Upload Resources</h2>
+      <p class="text-gray-700">You can extend this section to allow resource uploads.</p>
+    </section>
+
+  </main>
+
+  <script>
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOpC4tbRFjUUnf3Eqcj0wl_hZ_4NZn-9U",
+      authDomain: "rems-study-d2006.firebaseapp.com",
+      projectId: "rems-study-d2006",
+      storageBucket: "rems-study-d2006.appspot.com",
+      messagingSenderId: "906985280148",
+      appId: "1:906985280148:web:60338ea418d23c34e6da81"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // Elements
+    const teacherNameEl = document.getElementById('teacherName');
+    const teacherEmailEl = document.getElementById('teacherEmail');
+    const teacherSubjectsEl = document.getElementById('teacherSubjects');
+    const classesListEl = document.getElementById('classesList');
+    const studentProgressTableBody = document.getElementById('studentProgressTableBody');
+    const announcementsListEl = document.getElementById('announcementsList');
+
+    // Auth state check
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        // Redirect if not logged in
+        window.location.href = 'teachers.login.html';
+        return;
+      }
+
+      // Show email immediately
+      teacherEmailEl.textContent = user.email;
+
+      // Load teacher profile info from Firestore
+      const teacherDocRef = db.collection('teachers').doc(user.uid);
+      const teacherDoc = await teacherDocRef.get();
+
+      if (!teacherDoc.exists) {
+        teacherNameEl.textContent = "Teacher";
+        teacherSubjectsEl.textContent = "Not set";
+        alert("Teacher profile not found in database.");
+        return;
+      }
+
+      const teacherData = teacherDoc.data();
+      teacherNameEl.textContent = teacherData.fullname || "Teacher";
+      teacherSubjectsEl.textContent = (teacherData.subjects && teacherData.subjects.join(', ')) || "Not set";
+
+      // Load classes taught by teacher
+      const classesSnapshot = await db.collection('classes')
+        .where('teacherId', '==', user.uid)
+        .get();
+
+      classesListEl.innerHTML = '';
+      if (classesSnapshot.empty) {
+        classesListEl.innerHTML = '<li>No classes assigned.</li>';
+      } else {
+        classesSnapshot.forEach(doc => {
+          const classData = doc.data();
+          const li = document.createElement('li');
+          li.textContent = `${classData.name} (${classData.language || 'N/A'})`;
+          classesListEl.appendChild(li);
+        });
+      }
+
+      // Load student progress overview: example collection studentsProgress with documents containing student, class, progress
+      const progressSnapshot = await db.collection('studentsProgress')
+        .where('teacherId', '==', user.uid)
+        .get();
+
+      studentProgressTableBody.innerHTML = '';
+      if (progressSnapshot.empty) {
+        studentProgressTableBody.innerHTML = '<tr><td colspan="3" class="text-center p-4 text-gray-500">No progress data available.</td></tr>';
+      } else {
+        progressSnapshot.forEach(doc => {
+          const data = doc.data();
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="border border-gray-300 px-4 py-2">${data.studentName || 'Unknown'}</td>
+            <td class="border border-gray-300 px-4 py-2">${data.className || 'Unknown'}</td>
+            <td class="border border-gray-300 px-4 py-2">${data.progress || 0}%</td>
+          `;
+          studentProgressTableBody.appendChild(tr);
+        });
+      }
+
+      // Load announcements (from collection 'announcements' or 'notifications')
+      const announcementsSnapshot = await db.collection('announcements')
+        .orderBy('date', 'desc')
+        .limit(5)
+        .get();
+
+      announcementsListEl.innerHTML = '';
+      if (announcementsSnapshot.empty) {
+        announcementsListEl.innerHTML = '<li>No announcements.</li>';
+      } else {
+        announcementsSnapshot.forEach(doc => {
+          const ann = doc.data();
+          const li = document.createElement('li');
+          li.textContent = ann.text || 'No content';
+          announcementsListEl.appendChild(li);
+        });
+      }
+    });
+
+    // Logout handler
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      auth.signOut().then(() => {
+        window.location.href = 'teachers.login.html';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemsStudy - Student Dashboard</title>
+
+  <!-- Tailwind CSS for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body class="bg-gray-100 font-roboto">
+
+  <!-- Navigation Bar with logout -->
+  <nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+      <a class="text-2xl font-bold text-blue-600" href="#">RemsStudy</a>
+      <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded-md">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Dashboard content container -->
+  <div class="max-w-7xl mx-auto p-6">
+    <h1 class="text-3xl font-bold text-green-600 mb-6">Welcome, <span id="studentEmail"></span> 👋</h1>
+
+    <!-- Profile section -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-6">
+      <h2 class="text-xl font-semibold mb-2 text-green-700">📄 Profile</h2>
+      <p>Email: <span id="studentEmailProfile" class="text-gray-700"></span></p>
+      <p>Role: Student</p>
+    </div>
+
+    <!-- Main grid layout -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <!-- Dynamic Courses -->
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold text-green-700 mb-2">📚 My Courses</h2>
+        <ul id="courseList" class="list-disc pl-5 text-gray-700"></ul>
+      </div>
+
+      <!-- Resources section -->
+      <div class="bg-white p-4 rounded-lg shadow-md">
+        <h2 class="text-xl font-semibold text-green-700 mb-2">📁 Resources</h2>
+        <ul class="text-blue-600 space-y-2">
+          <li><a href="#" download class="hover:underline">Download French Notes</a></li>
+          <li><a href="#" download class="hover:underline">Spanish Vocabulary PDF</a></li>
+          <li><a href="#" download class="hover:underline">English Grammar Guide</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interactive Calendar -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-6">
+      <h2 class="text-xl font-semibold text-green-700 mb-2">🗓️ Calendar</h2>
+      <p class="text-gray-600">No interactive calendar yet - coming soon with events integration.</p>
+    </div>
+
+    <!-- Notifications and Announcements -->
+    <div class="bg-white p-4 rounded-lg shadow-md mb-6">
+      <h2 class="text-xl font-semibold text-green-700 mb-2">🔔 Notifications</h2>
+      <ul id="notificationsList" class="list-disc pl-5 text-gray-700">
+        <li>New course material uploaded for Spanish Basics</li>
+        <li>Reminder: French quiz this Thursday</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Firebase Authentication + Firestore logic -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOpC4tbRFjUUnf3Eqcj0wl_hZ_4NZn-9U",
+      authDomain: "rems-study-d2006.firebaseapp.com",
+      projectId: "rems-study-d2006",
+      storageBucket: "rems-study-d2006.appspot.com",
+      messagingSenderId: "906985280148",
+      appId: "1:906985280148:web:60338ea418d23c34e6da81"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById('studentEmail').textContent = user.email;
+        document.getElementById('studentEmailProfile').textContent = user.email;
+
+        // Load user-specific courses from Firestore (mock structure: students/{uid}/courses)
+        db.collection("students").doc(user.uid).collection("courses").get()
+          .then(snapshot => {
+            const courseList = document.getElementById("courseList");
+            if (snapshot.empty) {
+              courseList.innerHTML = '<li class="text-red-500">No courses found.</li>';
+              return;
+            }
+            snapshot.forEach(doc => {
+              const data = doc.data();
+              const li = document.createElement("li");
+              li.textContent = `${data.name} - ${data.progress || 0}%`;
+              courseList.appendChild(li);
+            });
+          })
+          .catch(error => {
+            console.error("Error loading courses:", error);
+          });
+
+      } else {
+        window.location.href = "login-student.html";
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      auth.signOut().then(() => {
+        window.location.href = "login-student.html";
+      });
+    });
+  </script>
+</body>
+</html>
+
+

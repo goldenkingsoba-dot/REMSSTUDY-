@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemsStudy - Learn Languages</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="RemsStudy helps you master new languages with expert tutors, a vibrant community, and flexible learning." />
+  <meta name="keywords" content="language learning, tutors, online courses, RemsStudy, French, Spanish, German, Chinese" />
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url("Gemini_Generated_Image_dzewetdzewetdzew.png") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Custom nav link hover effect */
+    .nav-link {
+      position: relative;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #d63384; /* dark pink */
+      color: white !important;
+      transform: scale(1.1); /* expand slightly */
+    }
+
+    /* Logo hover effect */
+    .logo-img {
+      transition: transform 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.15); /* grow a bit */
+    }
+  </style>
+</head>
+<body class="font-roboto">
+  <!-- Navbar with Logo -->
+  <nav class="bg-white bg-opacity-90 shadow-md">
+    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2">
+        <img src="Gemini_Generated_Image_vgm014vgm014vgm0.png" alt="RemsStudy Logo" class="logo-img w-10 h-10 rounded-xl shadow-md" />
+        <span class="text-2xl font-bold text-blue-600">RemsStudy</span>
+      </a>
+
+      <!-- Navigation Links (aligned right) -->
+      <div class="hidden md:flex space-x-6 ml-auto">
+        <a href="#home" class="nav-link text-gray-700 font-semibold">Home</a>
+        <a href="#get-started" class="nav-link text-gray-700 font-semibold">Get Started</a>
+        <a href="#contact" class="nav-link text-gray-700 font-semibold">Contact</a>
+        <a href="#testimonials" class="nav-link text-gray-700 font-semibold">Testimonials</a>
+      </div>
+
+      <!-- Mobile Buttons -->
+      <div class="flex items-center md:hidden ml-auto">
+        <button onclick="toggleDropdown()" class="text-gray-700 hover:text-green-600 text-2xl" aria-label="Language Selector">
+          <i class="fas fa-globe"></i>
+        </button>
+        <button onclick="toggleMenu()" class="text-gray-700 hover:text-green-600 text-2xl ml-4" aria-label="Open Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4">
+      <a href="#home" class="block py-2 text-gray-700 hover:text-green-600 font-semibold">Home</a>
+      <a href="#get-started" class="block py-2 text-gray-700 hover:text-green-600 font-semibold">Get Started</a>
+      <a href="#contact" class="block py-2 text-gray-700 hover:text-green-600 font-semibold">Contact</a>
+      <a href="#testimonials" class="block py-2 text-gray-700 hover:text-green-600 font-semibold">Testimonials</a>
+    </div>
+  </nav>
+
+  <!-- Language Dropdown -->
+  <ul id="loginDropdown" class="absolute right-4 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden z-50">
+    <li><a href="full body.fr.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">French</a></li>
+    <li><a href="full body.es.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Spanish</a></li>
+    <li><a href="full bodyDe.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">German</a></li>
+    <li><a href="full body.Po.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Portuguese</a></li>
+    <li><a href="full body.It.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Italian</a></li>
+    <li><a href="full body.Ar.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Arabic</a></li>
+    <li><a href="full body.Ch.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Chinese</a></li>
+  </ul>
+
+  <!-- Hero Section -->
+  <section id="home" class="section-container flex-none text-white py-20 px-6 rounded-xl flex flex-col md:flex-row items-center justify-between gap-10 text-left">
+    <div class="flex-1">
+      <h1 class="font-bold mb-4" style="font-family: 'Raleway', sans-serif; font-size: 3.5rem; color: #facc15;">
+        Welcome to RemsStudy
+      </h1>
+      <p class="text-xl md:text-2xl mb-6 text-white" style="font-family: 'Raleway', sans-serif;">
+        Your journey to mastering new languages starts here.
+      </p>
+      <a class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold inline-block" href="#get-started">
+        Get Started
+      </a>
+    </div>
+    <div class="flex-1 flex justify-center">
+      <img src="ChatGPT Image Aug 5, 2025, 01_26_40 AM.png" alt="Hero image" class="max-w-xs md:max-w-sm lg:max-w-md rounded-xl shadow-lg" />
+    </div>
+  </section>
+</body>
+</html>
+
+
+<!-- Get Started Section -->
+<section id="get-started" class="section-container flex-none bg-white py-20 px-4 rounded-xl">
+  <h2 class="text-3xl font-bold text-center mb-12">Get Started with RemsStudy</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    
+    <!-- Card 1 -->
+    <div class="tab-card bg-orange-200 shadow-md rounded-lg p-6 transition-transform duration-300">
+      <h3 class="text-xl font-bold mb-4">Meet Your Teachers</h3>
+      <p class="text-gray-700 mb-4">Experienced and friendly teachers ready to help you learn.</p>
+      <a class="text-blue-600 font-semibold" href="TEachers.html">Learn More</a>
+    </div>
+    
+    <!-- Card 2 -->
+    <div class="tab-card bg-orange-200 shadow-md rounded-lg p-6 transition-transform duration-300">
+      <h3 class="text-xl font-bold mb-4">Student Community</h3>
+      <p class="text-gray-700 mb-4">Collaborate and communicate with fellow learners.</p>
+      <a class="text-blue-600 font-semibold" href="students community.html">Join Now</a>
+    </div>
+    
+    <!-- Card 3 -->
+    <div class="tab-card bg-orange-200 shadow-md rounded-lg p-6 transition-transform duration-300">
+      <h3 class="text-xl font-bold mb-4">Daily Activities</h3>
+      <p class="text-gray-700 mb-4">Practice your skills through regular exercises.</p>
+      <a class="text-blue-600 font-semibold" href="activities.html">Start Now</a>
+    </div>
+  </div>
+
+  <!-- Enroll Button -->
+  <div class="text-center mt-8">
+    <a class="tab-btn bg-blue-600 text-white px-6 py-3 rounded-full font-semibold transition-transform duration-300" href="payment option.html">Enroll Now!</a>
+  </div>
+</section>
+
+<!-- Custom Hover Styles -->
+<style>
+  .tab-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .tab-card:hover {
+    transform: scale(1.05); /* grow slightly */
+    background-color: #ffe0b3; /* lighter orange background */
+  }
+
+  /* Enroll button hover */
+  .tab-btn:hover {
+    transform: scale(1.08);
+    background-color: #ff9933; /* light orange background */
+  }
+</style>
+
+
+<!-- Language Selector Section -->
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-8">Choose a Language</h2>
+    <div class="grid grid-cols-4 md:grid-cols-8 gap-6 justify-center items-center">
+      
+      <div>
+        <img src="https://flagcdn.com/us.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="USA Flag" />
+        <p class="mt-2 font-semibold">English</p>
+      </div>
+      
+      <div>
+        <img src="https://flagcdn.com/es.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="Spain Flag" />
+        <p class="mt-2 font-semibold">Spanish</p>
+      </div>
+      
+      <div>
+        <img src="https://flagcdn.com/fr.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="France Flag" />
+        <p class="mt-2 font-semibold">French</p>
+      </div>
+      
+      <div>
+        <img src="https://flagcdn.com/de.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="Germany Flag" />
+        <p class="mt-2 font-semibold">German</p>
+      </div>
+      
+      <div>
+        <img src="https://flagcdn.com/cn.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="China Flag" />
+        <p class="mt-2 font-semibold">Chinese</p>
+      </div>
+      
+      <div>
+        <img src="https://flagcdn.com/br.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="Brazil Flag" />
+        <p class="mt-2 font-semibold">Portuguese</p>
+      </div>
+      
+      <div>
+        <img src="https://flagcdn.com/it.svg" class="flag-img w-16 h-16 rounded-full mx-auto" alt="Italy Flag" />
+        <p class="mt-2 font-semibold">Italian</p>
+      </div>
+      
+      <div>
+        <div class="flag-img w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center mx-auto text-xl font-bold">...</div>
+        <p class="mt-2 font-semibold">Other</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Hover effect for flags -->
+<style>
+  .flag-img {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .flag-img:hover {
+    transform: scale(1.15); /* grow slightly on hover */
+  }
+</style>
+
+
+<!-- Why Learn with RemsStudy Section (Updated) -->
+<section class="relative bg-blue-200 py-16 px-6 md:px-16 max-w-7xl mx-auto mt-16 transform rotate-[-1.5deg] rounded-3xl shadow-xl">
+  <div class="transform rotate-[1.5deg]">
+    <div class="text-center mb-14">
+      <h2 class="text-4xl font-bold text-gray-800">Why learn with RemsStudy?</h2>
+      <p class="text-gray-600 mt-4">Safe, effective, affordable learning. For learners just like you.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      
+      <div class="feature-tab flex items-start space-x-4 p-4 rounded-lg transition-transform duration-300 bg-blue-100">
+        <img src="https://img.icons8.com/fluency/48/teacher.png" alt="Verified tutors" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Verified tutors</h3>
+          <p class="text-gray-600">Our community has over 2,000 expert tutors – all with prior teaching experience.</p>
+        </div>
+      </div>
+      
+      <div class="feature-tab flex items-start space-x-4 p-4 rounded-lg transition-transform duration-300 bg-blue-100">
+        <img src="https://img.icons8.com/fluency/48/money.png" alt="Affordable" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Affordable</h3>
+          <p class="text-gray-600">With lesson prices starting low, RemsStudy provides learning that fits any budget.</p>
+        </div>
+      </div>
+      
+      <div class="feature-tab flex items-start space-x-4 p-4 rounded-lg transition-transform duration-300 bg-blue-100">
+        <img src="https://img.icons8.com/fluency/48/calendar.png" alt="Flexible schedule" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Flexible schedule</h3>
+          <p class="text-gray-600">We make learning happen on your schedule. Book lessons when you want to learn.</p>
+        </div>
+      </div>
+      
+      <div class="feature-tab flex items-start space-x-4 p-4 rounded-lg transition-transform duration-300 bg-blue-100">
+        <img src="https://img.icons8.com/fluency/48/laptop.png" alt="All-in-one platform" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">All-in-one platform</h3>
+          <p class="text-gray-600">All your learning happens on one complete platform, wherever you go.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-tab {
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .feature-tab:hover {
+    transform: scale(1.05);         /* slightly bigger */
+    background-color: green;      /* light green background */
+    border-radius: 12px;            /* keep corners rounded */
+  }
+</style>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-16 bg-gray-100">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-8">What Our Students Say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white shadow-md rounded-lg p-6">
+        <p class="text-gray-700 mb-4">"RemsStudy made learning French so easy and fun. The tutors are amazing!"</p>
+        <p class="font-bold text-blue-600">- Sarah O.</p>
+      </div>
+      <div class="bg-white shadow-md rounded-lg p-6">
+        <p class="text-gray-700 mb-4">"I love the community and daily activities. Highly recommend RemsStudy."</p>
+        <p class="font-bold text-blue-600">- James K.</p>
+      </div>
+      <div class="bg-white shadow-md rounded-lg p-6">
+        <p class="text-gray-700 mb-4">"Flexible schedule and affordable prices. Best language platform!"</p>
+        <p class="font-bold text-blue-600">- Maria L.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-pink-100">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">
+      <a class="bg-green-600 text-white px-6 py-3 rounded-full font-semibold" href="#">Contact Us</a>
+    </h2>
+    <div class="max-w-lg mx-auto bg-white shadow-md rounded-lg p-8">
+      <form id="contactForm" onsubmit="handleSubmit(event)" method="post">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold mb-2" for="name">Name</label>
+          <input
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            id="name"
+            name="name"
+            type="text"
+            required
+            aria-label="Your Name"
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold mb-2" for="email">Email</label>
+          <input
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            id="email"
+            name="email"
+            type="email"
+            required
+            aria-label="Your Email"
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold mb-2" for="message">Message</label>
+          <textarea
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            id="message"
+            name="message"
+            rows="4"
+            required
+            aria-label="Your Message"
+          ></textarea>
+        </div>
+        <button class="bg-gray-800 text-white px-6 py-3 rounded-full font-semibold" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Chat Widget Section (moved before footer) -->
+<section id="live-chat" class="py-8 bg-white">
+  <div class="container mx-auto px-4">
+    <!-- Simple Live Chat Widget -->
+    <!-- You can remove the old chat widget below if you only want Tawk.to -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50" style="display:none;"></div>
+  </div>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-gray: #2c2c2c;
+            --medium-gray: #404040;
+            --light-gray: #9e9e9e;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+        }
+
+        .footer {
+            background-color: var(--medium-gray);
+            padding: 40px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .footer-column .divider {
+            height: 1px;
+            width: 50px;
+            background-color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .footer-btn {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            margin-bottom: 10px;
+            color: white;
+            background-color: transparent;
+            border: 1px solid white;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .footer-btn:hover {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            height: 150px;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--medium-gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: white;
+            color: var(--medium-gray);
+        }
+
+        .newsletter-form {
+            display: flex;
+            align-items: center;
+        }
+
+        .newsletter-input {
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            background-color: transparent;
+            color: white;
+            border-right: none;
+            flex-grow: 1;
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--light-gray);
+        }
+
+        .newsletter-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--light-gray);
+            background-color: var(--light-gray);
+            color: var(--medium-gray);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background-color: white;
+        }
+
+        @media (max-width: 768px) {
+            .footer-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <footer class="footer">
+        <div class="footer-column">
+            <div class="footer-logo" style="color: #22c55e;">RemsStudy</div>
+            <p class="footer-text">Your journey to mastering new languages starts here.</p>
+            <p class="footer-text">
+                © 2025 RemsStudy. All rights reserved.
+            </p>
+        </div>
+
+        <div class="footer-column">
+  <h3 class="footer-title">About Company</h3>
+  <div class="divider"></div>
+  <p class="footer-text">But horizontal lines can only be a full pixel high.</p>
+  <a href="#" class="footer-btn">More info</a>
+  <a href="#" class="footer-btn">Contact Us</a>
+</div>
+
+<div class="footer-column">
+  <h3 class="footer-title">Help us</h3>
+  <div class="divider"></div>
+  <ul class="footer-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Service</a></li>
+    <li><a href="#">Team</a></li>
+    <li><a href="#">Help</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Cab Facility</a></li>
+    <li><a href="#">Fax</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Policy</a></li>
+    <li><a href="#">Refunds</a></li>
+    <li><a href="#">Paypal</a></li>
+  </ul>
+</div>
+
+<div class="footer-column">
+  <h3 class="footer-title">Newsletter</h3>
+  <div class="divider"></div>
+  <div class="social-icons">
+    <a href="#" class="social-icon">F</a>
+    <a href="#" class="social-icon">I</a>
+  </div>
+  <form class="newsletter-form">
+    <input type="text" placeholder="search here..." class="newsletter-input">
+    <button type="submit" class="newsletter-btn">Go</button>
+  </form>
+  <p class="footer-text" style="margin-top: 20px;">
+    That's a technology limitation of LCD monitors
+  </p>
+</div>
+
+<!-- Hover effect for headings only -->
+<style>
+  .footer-title {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .footer-title:hover {
+    transform: scale(1.1);       /* slightly bigger */
+    color: #d63384;              /* dark pink */
+  }
+</style>
+
+    </footer>
+
+</body>
+</html>
+
+<script>
+  function toggleDropdown() {
+    const dropdown = document.getElementById('loginDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('hidden');
+  }
+  function handleSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const mailtoLink = `mailto:goldenkingsoba@gmail.com?subject=Contact Form Submission&body=Name: ${name}%0D%0AEmail: ${email}%0D%0AMessage: ${message}`;
+    window.location.href = mailtoLink;
+  }
+</script>
+
+<!-- Google Analytics (replace UA-XXXXX-Y with your own ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXX-Y"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'UA-XXXXX-Y');
+</script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/68b835178fdf9e1926e69dfa/1j47oup57';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+</body>
+</html>
+
+
+
+

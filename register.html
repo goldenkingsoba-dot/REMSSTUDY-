@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RemsStudy - Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+  <!-- Styles -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+
+<body class="font-roboto bg-gray-100 min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+      <a class="text-2xl font-bold text-blue-600" href="#">RemsStudy</a>
+      <ul class="flex space-x-4">
+        <li><a class="text-gray-700 hover:text-blue-600" href="full body.html">Home</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="courses section.html">Courses</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="about remsstudy.html">About</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="our contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="bg-green-600 text-white py-12 text-center">
+    <p class="text-4xl font-bold">Your journey to mastering new languages starts here.</p>
+  </section>
+
+  <!-- Registration Form -->
+  <main class="flex-grow flex flex-col items-center justify-center py-10">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+      <h2 class="text-2xl font-bold text-center text-green-600 mb-6">Create Your Account</h2>
+
+      <form id="registerForm" class="mb-6">
+        <input type="text" id="fullname" placeholder="Full Name" required class="w-full mb-4 px-4 py-2 border rounded-md" />
+        <input type="email" id="email" placeholder="Email" required class="w-full mb-4 px-4 py-2 border rounded-md" />
+        <input type="password" id="password" placeholder="Password" required class="w-full mb-4 px-4 py-2 border rounded-md" />
+        <select id="role" required class="w-full mb-4 px-4 py-2 border rounded-md">
+          <option value="">Select Role</option>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+        </select>
+        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700 transition">Register</button>
+      </form>
+
+      <div class="text-center mb-4 text-gray-600">Or register with</div>
+      <div class="flex flex-wrap justify-center gap-4 mb-6">
+        <button id="googleBtn" class="bg-red-600 text-white w-24 h-24 rounded-full flex flex-col items-center justify-center hover:bg-red-700 transition">
+          <i class="fab fa-google fa-2x mb-1"></i>
+          <span class="text-sm">Google</span>
+        </button>
+        <button id="facebookBtn" class="bg-blue-800 text-white w-24 h-24 rounded-full flex flex-col items-center justify-center hover:bg-blue-900 transition">
+          <i class="fab fa-facebook-f fa-2x mb-1"></i>
+          <span class="text-sm">Facebook</span>
+        </button>
+        <button id="twitterBtn" class="bg-blue-400 text-white w-24 h-24 rounded-full flex flex-col items-center justify-center hover:bg-blue-500 transition">
+          <i class="fab fa-twitter fa-2x mb-1"></i>
+          <span class="text-sm">Twitter</span>
+        </button>
+        <button id="appleBtn" class="bg-gray-900 text-white w-24 h-24 rounded-full flex flex-col items-center justify-center hover:bg-black transition">
+          <i class="fab fa-apple fa-2x mb-1"></i>
+          <span class="text-sm">Apple</span>
+        </button>
+      </div>
+
+      <p class="text-center text-sm">Already have an account? <a href="login-student.html" class="text-green-600 hover:underline">Login here</a></p>
+    </div>
+  </main>
+
+  <!-- Firebase Configuration -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOpC4tbRFjUUnf3Eqcj0wl_hZ_4NZn-9U",
+      authDomain: "rems-study-d2006.firebaseapp.com",
+      projectId: "rems-study-d2006",
+      storageBucket: "rems-study-d2006.appspot.com",
+      messagingSenderId: "906985280148",
+      appId: "1:906985280148:web:60338ea418d23c34e6da81"
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
+  <!-- Registration Logic with Firestore and OAuth -->
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    // Email/Password registration
+    const registerForm = document.getElementById('registerForm');
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('role').value;
+
+      if (!fullname || !email || !password || !role) {
+        alert("All fields are required.");
+        return;
+      }
+
+      try {
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+
+        await db.collection("users").doc(user.uid).set({
+          fullname: fullname,
+          email: email,
+          role: role,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        localStorage.setItem('userRole', role);
+
+        alert("Registration successful!");
+        if (role === 'student') {
+          window.location.href = 'student-dashboard.html';
+        } else {
+          window.location.href = 'teacher-dashboard.html';
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Error: " + error.message);
+      }
+    });
+
+    // OAuth Providers
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    const facebookProvider = new firebase.auth.FacebookAuthProvider();
+    const twitterProvider = new firebase.auth.TwitterAuthProvider();
+    const appleProvider = new firebase.auth.OAuthProvider('apple.com');
+
+    // Handle OAuth login
+    async function oauthLogin(provider) {
+      try {
+        const result = await auth.signInWithPopup(provider);
+        const user = result.user;
+
+        // Check if user exists in Firestore
+        const userDoc = await db.collection("users").doc(user.uid).get();
+
+        if (!userDoc.exists) {
+          // For simplicity, set role to student by default
+          await db.collection("users").doc(user.uid).set({
+            fullname: user.displayName || "No Name",
+            email: user.email,
+            role: "student", // Modify this if you want role selection after login
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          localStorage.setItem('userRole', 'student');
+        } else {
+          localStorage.setItem('userRole', userDoc.data().role);
+        }
+
+        alert("Login successful!");
+        // Redirect based on role stored in localStorage
+        const role = localStorage.getItem('userRole');
+        if (role === 'teacher') {
+          window.location.href = 'teacher-dashboard.html';
+        } else {
+          window.location.href = 'student-dashboard.html';
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Error during social login: " + error.message);
+      }
+    }
+
+    // Buttons event listeners
+    document.getElementById('googleBtn').addEventListener('click', () => oauthLogin(googleProvider));
+    document.getElementById('facebookBtn').addEventListener('click', () => oauthLogin(facebookProvider));
+    document.getElementById('twitterBtn').addEventListener('click', () => oauthLogin(twitterProvider));
+    document.getElementById('appleBtn').addEventListener('click', () => oauthLogin(appleProvider));
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

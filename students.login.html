@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RemsStudy - Student Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+</head>
+
+<body class="bg-gray-100 font-roboto">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+      <a class="text-2xl font-bold text-blue-600" href="#">RemsStudy</a>
+      <ul class="flex space-x-4">
+        <li><a class="text-gray-700 hover:text-blue-600" href="full body.html">Home</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="courses section.html">Courses</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="about remsstudy.html">About</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="our contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-green-600 text-white py-20 text-center">
+    <p class="text-4xl font-bold">Welcome Back, Student!</p>
+  </section>
+
+  <!-- Login Form -->
+  <div class="flex items-center justify-center py-12">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+      <h2 class="text-2xl font-bold mb-6 text-center text-green-600">Student Login</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required class="w-full mb-4 px-4 py-2 border rounded-md">
+        <input type="password" id="password" placeholder="Password" required class="w-full mb-4 px-4 py-2 border rounded-md">
+        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-md">Login</button>
+      </form>
+      <p id="loginError" class="text-red-600 mt-3 text-sm text-center hidden">Login failed. Please try again.</p>
+      <p class="mt-4 text-center text-sm">Don't have an account? <a href="register.html" class="text-green-600">Register</a></p>
+    </div>
+  </div>
+
+  <!-- Firebase Configuration -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOpC4tbRFjUUnf3Eqcj0wl_hZ_4NZn-9U",
+      authDomain: "rems-study-d2006.firebaseapp.com",
+      projectId: "rems-study-d2006",
+      storageBucket: "rems-study-d2006.appspot.com",
+      messagingSenderId: "906985280148",
+      appId: "1:906985280148:web:60338ea418d23c34e6da81"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+  </script>
+
+  <!-- Login Logic -->
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      auth.signInWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+          // Redirect after successful login
+          window.location.href = "Dashboard for students login.html";
+        })
+        .catch((error) => {
+          document.getElementById('loginError').classList.remove('hidden');
+          console.error("Login error:", error.message);
+        });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+

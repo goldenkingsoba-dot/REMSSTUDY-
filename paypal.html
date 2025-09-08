@@ -1,0 +1,29 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   RemsStudy - Learn Languages
+  </title>
+<script src="https://www.paypal.com/sdk/js?client-id=AWziHp3otGeerqS7b1F8CUZr_V5Omw_HkzhqmcMXrA6yITGqQms66j7tO3oGT1ybFdqcNgIgeyCgL3v8"></script>
+<div id="paypal-button-container"></div>
+<script>
+    paypal.Buttons({
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: '10.00' // Change this to the lesson price
+                    }
+                }]
+            });
+        },
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                alert('Transaction completed by ' + details.payer.name.given_name);
+            });
+        }
+    }).render('#paypal-button-container');
+</script>
+
+

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemsStudy - Aprende Idiomas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@800&display=swap" rel="stylesheet">
+</head>
+<body class="font-roboto bg-gray-100">
+  <!-- Barra de navegación -->
+  <nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+      <a class="text-2xl font-bold text-blue-600" href="#">RemsStudy</a>
+      <button onclick="toggleDropdown()" class="text-gray-700 hover:text-green-600 text-2xl">
+        <i class="fas fa-globe"></i>
+      </button>
+    </div>
+  </nav>
+
+  <ul id="loginDropdown" class="absolute right-4 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden z-50">
+    <li><a href="#home" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Inicio</a></li>
+    <li><a href="courses section.html" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Cursos</a></li>
+    <li><a href="#about" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Acerca de</a></li>
+    <li><a href="#contact" class="block px-4 py-2 hover:bg-blue-100 text-gray-700">Contacto</a></li>
+  </ul>
+
+<!-- Sección Hero -->
+<section id="home" class="section-container flex-none bg-green-600 text-white py-20 px-6 rounded-xl flex flex-col md:flex-row items-center justify-between gap-10 text-left">
+  <div class="flex-1">
+    <h1 class="font-bold mb-4" style="font-family: 'Raleway', sans-serif; font-size: 3.5rem; color: #facc15;">
+      Bienvenido a RemsStudy
+    </h1>
+    <p class="text-xl md:text-2xl mb-6 text-white" style="font-family: 'Raleway', sans-serif;">
+      Tu camino para dominar nuevos idiomas comienza aquí.
+    </p>
+    <a class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold inline-block" href="#get-started">
+      Comenzar
+    </a>
+  </div>
+  <div class="flex-1 flex justify-center">
+    <img src="images/rems-hero.png" alt="Imagen principal" class="max-w-xs md:max-w-sm lg:max-w-md" />
+  </div>
+</section>
+
+<!-- Sección Comenzar -->
+<section id="get-started" class="section-container flex-none bg-white py-20 px-4 rounded-xl">
+  <h2 class="text-3xl font-bold text-center mb-12">Comienza con RemsStudy</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="bg-orange-200 shadow-md rounded-lg p-6">
+      <h3 class="text-xl font-bold mb-4">Conoce a tus profesores</h3>
+      <p class="text-gray-700 mb-4">Profesores experimentados y amigables listos para ayudarte a aprender.</p>
+      <a class="text-blue-600 font-semibold" href="TEachers.html">Saber más</a>
+    </div>
+    <div class="bg-orange-200 shadow-md rounded-lg p-6">
+      <h3 class="text-xl font-bold mb-4">Comunidad de estudiantes</h3>
+      <p class="text-gray-700 mb-4">Colabora y comunícate con otros estudiantes.</p>
+      <a class="text-blue-600 font-semibold" href="students community.html">Únete ahora</a>
+    </div>
+    <div class="bg-orange-200 shadow-md rounded-lg p-6">
+      <h3 class="text-xl font-bold mb-4">Actividades diarias</h3>
+      <p class="text-gray-700 mb-4">Practica tus habilidades con ejercicios regulares.</p>
+      <a class="text-blue-600 font-semibold" href="activities.html">Comienza ahora</a>
+    </div>
+  </div>
+  <div class="text-center mt-8">
+    <a class="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold" href="payment option.html">¡Inscríbete ahora!</a>
+  </div>
+</section>
+
+<!-- Sección Selector de idioma -->
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-8">Elige un idioma</h2>
+    <div class="grid grid-cols-4 md:grid-cols-8 gap-6 justify-center items-center">
+      <div>
+        <img src="https://flagcdn.com/us.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera USA" />
+        <p class="mt-2 font-semibold">Inglés</p>
+      </div>
+      <div>
+        <img src="https://flagcdn.com/es.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera España" />
+        <p class="mt-2 font-semibold">Español</p>
+      </div>
+      <div>
+        <img src="https://flagcdn.com/fr.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera Francia" />
+        <p class="mt-2 font-semibold">Francés</p>
+      </div>
+      <div>
+        <img src="https://flagcdn.com/de.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera Alemania" />
+        <p class="mt-2 font-semibold">Alemán</p>
+      </div>
+      <div>
+        <img src="https://flagcdn.com/cn.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera China" />
+        <p class="mt-2 font-semibold">Chino</p>
+      </div>
+      <div>
+        <img src="https://flagcdn.com/br.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera Brasil" />
+        <p class="mt-2 font-semibold">Portugués</p>
+      </div>
+      <div>
+        <img src="https://flagcdn.com/it.svg" class="w-16 h-16 rounded-full mx-auto" alt="Bandera Italia" />
+        <p class="mt-2 font-semibold">Italiano</p>
+      </div>
+      <div>
+        <div class="w-16 h-16 rounded-full bg-gray-300 flex items-center justify-center mx-auto text-xl font-bold">...</div>
+        <p class="mt-2 font-semibold">Otro</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Por qué aprender con RemsStudy -->
+<section class="relative bg-blue-200 py-16 px-6 md:px-16 max-w-7xl mx-auto mt-16 transform rotate-[-1.5deg] rounded-3xl shadow-xl">
+  <div class="transform rotate-[1.5deg]">
+    <div class="text-center mb-14">
+      <h2 class="text-4xl font-bold text-gray-800">¿Por qué aprender con RemsStudy?</h2>
+      <p class="text-gray-600 mt-4">Aprendizaje seguro, efectivo y asequible. Para estudiantes como tú.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div class="flex items-start space-x-4">
+        <img src="https://img.icons8.com/fluency/48/teacher.png" alt="Profesores verificados" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Profesores verificados</h3>
+          <p class="text-gray-600">Nuestra comunidad tiene más de 2,000 tutores expertos, todos con experiencia previa en enseñanza.</p>
+        </div>
+      </div>
+      <div class="flex items-start space-x-4">
+        <img src="https://img.icons8.com/fluency/48/money.png" alt="Asequible" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Asequible</h3>
+          <p class="text-gray-600">Con precios bajos, RemsStudy ofrece aprendizaje para cualquier presupuesto.</p>
+        </div>
+      </div>
+      <div class="flex items-start space-x-4">
+        <img src="https://img.icons8.com/fluency/48/calendar.png" alt="Horario flexible" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Horario flexible</h3>
+          <p class="text-gray-600">Aprende según tu horario. Reserva clases cuando quieras aprender.</p>
+        </div>
+      </div>
+      <div class="flex items-start space-x-4">
+        <img src="https://img.icons8.com/fluency/48/laptop.png" alt="Plataforma todo en uno" class="w-12 h-12">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-800">Plataforma todo en uno</h3>
+          <p class="text-gray-600">Todo tu aprendizaje en una sola plataforma, dondequiera que estés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Contacto -->
+<section id="contact" class="py-20 bg-pink-100">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-12">
+      <a class="bg-green-600 text-white px-6 py-3 rounded-full font-semibold" href="#">Contáctanos</a>
+    </h2>
+    <div class="max-w-lg mx-auto bg-white shadow-md rounded-lg p-8">
+      <form id="contactForm" onsubmit="handleSubmit(event)" method="post">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold mb-2" for="name">Nombre</label>
+          <input
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            id="name"
+            name="name"
+            type="text"
+            required
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold mb-2" for="email">Correo electrónico</label>
+          <input
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            id="email"
+            name="email"
+            type="email"
+            required
+          />
+        </div>
+        <div class="mb-4">
+          <label class="block text-gray-700 font-semibold mb-2" for="message">Mensaje</label>
+          <textarea
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+            id="message"
+            name="message"
+            rows="4"
+            required
+          ></textarea>
+        </div>
+        <button class="bg-gray-800 text-white px-6 py-3 rounded-full font-semibold" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Pie de página -->
+<footer class="bg-green-800 text-white py-6">
+  <div class="container mx-auto px-4 text-center">
+    <p>© 2025 RemsStudy. Todos los derechos reservados.</p>
+    <div class="flex justify-center space-x-4 mt-4">
+      <a class="text-white hover:text-blue-600" href="https://www.facebook.com/divine.chigbogu.23"><i class="fab fa-facebook-f"></i></a>
+      <a class="text-white hover:text-blue-600" href="#"><i class="fab fa-twitter"></i></a>
+      <a class="text-white hover:text-blue-600" href="https://www.instagram.com/heisremsz"><i class="fab fa-instagram"></i></a>
+      <a class="text-white hover:text-blue-600" href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleDropdown() {
+    const dropdown = document.getElementById('loginDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+    const mailtoLink = `mailto:goldenkingsoba@gmail.com?subject=Formulario de contacto&body=Nombre: ${name}%0D%0ACorreo: ${email}%0D%0AMensaje: ${message}`;
+    window.location.href = mailtoLink;
+  }
+</script>
+</body>
+</html>

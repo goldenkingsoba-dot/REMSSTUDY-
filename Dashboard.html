@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RemsStudy - Student Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    // ✅ Replace this with your real SDK snippet
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOpC4tbRFjUUnf3Eqcj0wl_hZ_4NZn-9U",
+  authDomain: "rems-study-d2006.firebaseapp.com",
+  projectId: "rems-study-d2006",
+  storageBucket: "rems-study-d2006.firebasestorage.app",
+  messagingSenderId: "906985280148",
+  appId: "1:906985280148:web:60338ea418d23c34e6da81"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth();
+
+    // ✅ Auth check: redirect if not logged in
+    onAuthStateChanged(auth, user => {
+      if (!user) {
+        window.location.href = "students login.html"; // redirect to student login
+      } else {
+        document.getElementById("studentEmail").textContent = user.email;
+      }
+    });
+
+    // ✅ Logout function
+    window.handleLogout = () => {
+      signOut(auth).then(() => {
+        window.location.href = "students login.html";
+      });
+    };
+  </script>
+</head>
+<body class="bg-gray-100 font-roboto">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+      <a class="text-2xl font-bold text-blue-600" href="#">RemsStudy</a>
+      <ul class="flex space-x-4">
+        <li><a class="text-gray-700 hover:text-blue-600" href="full body.html">Home</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="courses section.html">Courses</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="about remsstudy.html">About</a></li>
+        <li><a class="text-gray-700 hover:text-blue-600" href="our contact.html">Contact</a></li>
+        <li>
+          <button onclick="handleLogout()" class="bg-red-600 text-white px-4 py-1 rounded hover:bg-red-700">
+            Logout
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-green-600 text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold mb-4">Welcome to Your Dashboard</h1>
+      <p class="text-xl">Logged in as: <span id="studentEmail" class="font-mono text-yellow-200"></span></p>
+    </div>
+  </section>
+
+  <!-- Dashboard Content -->
+  <section class="py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-2xl font-bold mb-6">Your Student Tools</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white shadow-md p-6 rounded">
+          <h3 class="text-xl font-bold mb-2">Your Courses</h3>
+          <p class="text-gray-600">Access all your enrolled courses here.</p>
+        </div>
+        <div class="bg-white shadow-md p-6 rounded">
+          <h3 class="text-xl font-bold mb-2">Assignments</h3>
+          <p class="text-gray-600">Stay on top of your homework and projects.</p>
+        </div>
+        <div class="bg-white shadow-md p-6 rounded">
+          <h3 class="text-xl font-bold mb-2">Messages</h3>
+          <p class="text-gray-600">Communicate with your teachers and peers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-800 text-white py-6 mt-10">
+    <div class="container mx-auto px-4 text-center">
+      <p>© 2025 RemsStudy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
